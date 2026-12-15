@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deyimler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#ece8df;
+    --green:#0b4a38;
+    --sky:#7eb1ee;
+    --lime:#e4ea9e;
+    --ink:#111;
+    --soft:#4a4a4a;
+    --serif:"Fraunces","Georgia","Times New Roman",serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* Üst bar */
+  .topbar{max-width:1100px;margin:24px auto 0;display:flex;align-items:stretch;background:#fff;height:46px}
+  .topbar .brand{flex:1;display:flex;align-items:center;padding:0 16px;font-family:var(--serif);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+  .topbar a.link{display:flex;align-items:center;padding:0 16px;font-size:.8rem;color:var(--ink)}
+  .topbar .blue{background:var(--sky);display:flex;align-items:center;gap:4px;padding:0 10px}
+  .topbar .blue button{background:none;border:none;font:inherit;font-size:.8rem;cursor:pointer;padding:6px 10px;color:var(--ink)}
+  .topbar .blue button:hover{text-decoration:underline}
+
+  /* Hero */
+  .hero{text-align:center;padding:70px 24px 90px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,10vw,6.4rem);line-height:1;margin:0}
+  .hl{position:relative;display:inline-block;z-index:0}
+  .hl::before{content:"";position:absolute;z-index:-1;background:var(--lime);height:.32em;left:-.18em;right:-.1em;bottom:.08em}
+  .hero p{font-size:1rem;line-height:1.55;max-width:420px;margin:26px auto 26px;color:#222}
+  .btn-outline{display:inline-block;border:1px solid var(--ink);padding:9px 30px;font-size:.8rem;color:var(--ink);text-decoration:none;background:transparent;cursor:pointer;font-family:var(--sans)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  /* Bölünmüş blok */
+  .split{position:relative;display:grid;grid-template-columns:1.6fr 1fr;min-height:430px}
+  .split .art{background:var(--sky);display:flex;align-items:center;justify-content:center;padding:30px;overflow:hidden}
+  .split .art svg{width:100%;max-width:560px;height:auto}
+  .split .story{background:var(--green);color:#fff;padding:44px 48px;margin-top:-90px;align-self:start;text-align:center}
+  .split .story h2{font-family:var(--serif);font-weight:400;font-size:2rem;margin:0 0 22px}
+  .split .story p{font-size:.92rem;line-height:1.65;margin:0 0 12px}
+
+  /* Liste */
+  .offer{padding:80px 0 70px}
+  .offer h2{font-family:var(--serif);font-weight:400;font-size:2.4rem;text-align:center;margin:0 0 30px}
+  .searchrow{display:flex;justify-content:center;margin-bottom:34px}
+  .searchrow input{width:min(380px,90%);background:transparent;border:none;border-bottom:1px solid var(--ink);padding:8px 4px;font-size:.95rem;font-family:var(--sans);outline:none;text-align:center}
+  .count{text-align:center;font-size:.8rem;color:var(--soft);margin:-20px 0 26px}
+  .list{border-top:1px solid var(--ink)}
+  .row{width:100%;display:grid;grid-template-columns:70px 1fr 1fr;align-items:center;gap:16px;padding:26px 30px;background:none;border:none;border-bottom:1px solid var(--ink);text-align:left;cursor:pointer;font:inherit;color:inherit;transition:background .15s}
+  .row:hover,.row:focus-visible{background:rgba(255,255,255,.45);outline:none}
+  .row .n{width:34px;height:34px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:.78rem;color:#555}
+  .row .t{font-family:var(--serif);font-size:1.7rem;line-height:1.2}
+  .row .d{display:flex;align-items:center;gap:14px;font-size:.82rem;color:var(--soft);line-height:1.5}
+  .row .d .ic{font-size:1.6rem;line-height:1;flex:0 0 auto}
+  .row .d .ic svg{width:30px;height:30px}
+  .row .d .go{margin-left:auto;font-size:1.1rem;color:var(--ink)}
+  mark{background:none;color:inherit;position:relative;z-index:0}
+  mark::before{content:"";position:absolute;z-index:-1;background:var(--lime);height:.34em;left:-.12em;right:-.06em;bottom:.06em}
+  .empty{padding:40px;text-align:center;color:var(--soft)}
+
+  /* Alt blok */
+  .footer{display:grid;grid-template-columns:1fr 1fr;min-height:280px}
+  .footer .g{background:var(--green);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:50px}
+  .footer .g h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.8rem);margin:0 0 12px;line-height:1.05}
+  .footer .g p{margin:0;font-size:.9rem;line-height:1.6;opacity:.9}
+  .footer .s{background:var(--sky);display:flex;align-items:center;justify-content:center;padding:40px}
+  .footer .s .btn-outline{border-color:var(--ink)}
+
+  /* Modal (testimonial kartı tarzı) */
+  .overlay{position:fixed;inset:0;background:rgba(126,177,238,.97);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .overlay.open{display:flex}
+  .stage{position:relative;width:min(470px,100%)}
+  .sq{position:absolute;width:62%;height:62%;pointer-events:none}
+  .sq.g{background:var(--green);left:-14%;top:-6%;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .sq.l{background:var(--lime);right:-14%;bottom:-8%;transform:rotate(-6deg)}
+  .card{position:relative;background:#fff;padding:30px 30px 24px;text-align:center;max-height:86vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.15);animation:pop .18s ease}
+  @keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+  .card .num{font-family:var(--serif);font-size:.9rem;color:var(--soft);letter-spacing:.08em}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.25;margin:8px 0 18px}
+  .visual{font-size:4.4rem;line-height:1.1;min-height:120px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .visual svg{width:120px;height:120px}
+  .visual .letters{font-family:"Times New Roman",serif;font-size:4rem;letter-spacing:.35em;color:var(--green)}
+  .cap{font-size:.78rem;color:var(--soft);margin:6px 0 18px}
+  .sec{border-top:1px solid #ddd;padding:14px 0 4px;text-align:left}
+  .sec h4{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:1rem}
+  .sec p{margin:0 0 8px;font-size:.88rem;line-height:1.6;color:#222}
+  .sec.note p{color:#8a5a00}
+  .close{position:absolute;top:10px;right:12px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#333;line-height:1}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;font-size:2.2rem;cursor:pointer;color:var(--ink);padding:10px;font-family:var(--serif)}
+  .arrow.prev{left:-70px}.arrow.next{right:-70px}
+  .hint{margin-top:12px;font-size:.72rem;color:#999}
+
+  @media (max-width:760px){
+    .split{grid-template-columns:1fr}
+    .split .story{margin-top:0}
+    .row{grid-template-columns:44px 1fr;padding:20px 8px}
+    .row .d{grid-column:2}
+    .row .t{font-size:1.35rem}
+    .footer{grid-template-columns:1fr}
+    .arrow.prev{left:-6px}.arrow.next{right:-6px}
+    .arrow{top:auto;bottom:-64px;transform:none}
+    .topbar{margin:12px 12px 0}
+    .topbar a.link{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="brand">Deyimler</div>
+  <a class="link" href="#liste">Liste</a>
+  <div class="blue"><button type="button" id="randomTop">Rastgele</button></div>
+</nav>
+
+<section class="hero">
+  <h1><span class="hl">Deyimler</span></h1>
+  <p>Altı çizili kelimelerin anlamları ve onları anlatan görsellerle, deyimleri daha kolay öğren.</p>
+  <a class="btn-outline" href="#liste">Başla</a>
+</section>
+
+<section class="split">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 560 330" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- açık kitap -->
+      <path d="M140 250 Q210 225 280 250 Q350 225 420 250 V120 Q350 95 280 120 Q210 95 140 120 Z" fill="#fff"/>
+      <path d="M280 120 V250"/>
+      <path d="M165 140 Q210 128 255 140 M165 160 Q210 148 255 160 M165 180 Q210 168 255 180 M165 200 Q210 188 255 200"/>
+      <path d="M305 140 Q350 128 395 140 M305 160 Q350 148 395 160"/>
+      <path d="M310 185 h70" stroke-width="7" stroke="#e4ea9e"/>
+      <path d="M310 185 h70"/>
+      <!-- konuşma balonu -->
+      <path d="M60 60 h120 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-80 l-22 20 v-20 h-18 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14z" fill="#111"/>
+      <circle cx="95" cy="96" r="5" fill="#fff" stroke="none"/><circle cx="120" cy="96" r="5" fill="#fff" stroke="none"/><circle cx="145" cy="96" r="5" fill="#fff" stroke="none"/>
+      <!-- ampul -->
+      <circle cx="470" cy="85" r="30" fill="#fff"/>
+      <path d="M458 115 v14 h24 v-14 M462 138 h16"/>
+      <path d="M470 40 v-14 M505 55 l10 -10 M435 55 l-10 -10 M515 85 h14 M425 85 h-14"/>
+      <!-- yıldızlar ve noktalar -->
+      <path d="M230 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#111"/>
+      <path d="M505 220 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#111"/>
+      <path d="M60 230 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#111"/>
+      <g fill="#111" stroke="none"><circle cx="330" cy="40" r="2.5"/><circle cx="342" cy="40" r="2.5"/><circle cx="354" cy="40" r="2.5"/><circle cx="330" cy="52" r="2.5"/><circle cx="342" cy="52" r="2.5"/><circle cx="354" cy="52" r="2.5"/></g>
+      <path d="M194 96 Q240 70 270 105" stroke-dasharray="4 6"/>
+      <path d="M420 150 Q455 140 465 118" stroke-dasharray="4 6"/>
+      <!-- kalem -->
+      <path d="M440 270 l70 -50 12 14 -70 50 -18 4z" fill="#fff"/>
+    </svg>
+  </div>
+  <div class="story">
+    <h2>Nasıl çalışılır?</h2>
+    <p>Aşağıdaki listede her deyimin altı çizili kelimesi vurgulu.</p>
+    <p>Bir deyime tıkla: kelimenin anlamını, onu anlatan görseli ve deyimin anlamını gör.</p>
+    <p>Kartta oklarla ya da klavyedeki ← → tuşlarıyla deyimler arasında gezin.</p>
+  </div>
+</section>
+
+<section class="offer" id="liste">
+  <div class="wrap">
+    <h2>Deyim Listesi</h2>
+    <div class="searchrow"><input id="search" type="search" placeholder="Deyim ya da kelime ara" aria-label="Deyim ara"></div>
+    <div class="count" id="count"></div>
+    <div class="list" id="grid"></div>
+  </div>
+</section>
+
+<section class="footer">
+  <div class="g">
+    <h2>Tekrar et</h2>
+    <p>Rastgele bir deyim aç, önce anlamını kendin tahmin et, sonra kartı oku.</p>
+  </div>
+  <div class="s"><button class="btn-outline" type="button" id="random">Rastgele deyim</button></div>
+</section>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="stage">
+    <div class="sq g"></div><div class="sq l"></div>
+    <button class="arrow prev" id="prev" aria-label="Önceki">‹</button>
+    <button class="arrow next" id="next" aria-label="Sonraki">›</button>
+    <div class="card">
+      <button class="close" id="close" aria-label="Kapat">×</button>
+      <div class="num" id="mNum"></div>
+      <h3 id="mTitle"></h3>
+      <div class="visual" id="mVisual"></div>
+      <div class="cap" id="mCap"></div>
+      <div class="sec"><h4>Altı çizili kelime</h4><p id="mWord"></p></div>
+      <div class="sec" id="mMeanBox"><h4>Deyimin anlamı</h4><p id="mMean"></p></div>
+      <div class="sec note" id="mNote"><p id="mNoteText"></p></div>
+      <div class="hint">← → ile gezin · Esc ile kapat</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Basit çizimler (emoji karşılığı olmayanlar için) */
+const SVG = {
+  fes: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M30 95 L40 35 Q60 28 80 35 L90 95 Q60 104 30 95Z" fill="#c92a2a"/>
+    <ellipse cx="60" cy="35" rx="20" ry="6" fill="#a61e1e"/>
+    <path d="M60 33 Q78 40 82 70" stroke="#1c1c1c" stroke-width="3" fill="none"/>
+    <path d="M78 68 l4 18 l4 -18z" fill="#1c1c1c"/>
+  </svg>`,
+  kalbur: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <ellipse cx="60" cy="60" rx="46" ry="18" fill="#c08a4a"/>
+    <ellipse cx="60" cy="56" rx="38" ry="13" fill="#e9c995"/>
+    ${[...Array(18)].map((_,i)=>`<circle cx="${32+ (i%6)*11}" cy="${50+Math.floor(i/6)*6}" r="2.2" fill="#7a5223"/>`).join("")}
+    <path d="M40 82 q2 10 0 16 M58 84 q2 12 0 20 M76 82 q2 10 0 16" stroke="#4dabf7" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg>`,
+  uzengi: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M60 10 v22" stroke="#8d5524" stroke-width="8" stroke-linecap="round"/>
+    <path d="M30 95 Q30 40 60 32 Q90 40 90 95 Z" fill="none" stroke="#868e96" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="24" y="90" width="72" height="12" rx="4" fill="#495057"/>
+  </svg>`,
+  tirabzan: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M10 105 H40 V85 H60 V65 H80 V45 H110" stroke="#8d5524" stroke-width="6" fill="none"/>
+    <path d="M18 40 L110 10" stroke="#a0522d" stroke-width="8" stroke-linecap="round"/>
+    <line x1="40" y1="31" x2="40" y2="85" stroke="#c08a4a" stroke-width="4"/>
+    <line x1="60" y1="25" x2="60" y2="65" stroke="#c08a4a" stroke-width="4"/>
+    <line x1="80" y1="19" x2="80" y2="45" stroke="#c08a4a" stroke-width="4"/>
+    <rect x="12" y="30" width="14" height="76" rx="3" fill="#7a4a1d"/>
+    <circle cx="19" cy="26" r="9" fill="#7a4a1d"/>
+  </svg>`,
+  semer: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M20 70 Q60 20 100 70 Z" fill="#a0522d"/>
+    <path d="M28 70 Q60 32 92 70" fill="none" stroke="#e9c995" stroke-width="4"/>
+    <rect x="18" y="68" width="84" height="10" rx="5" fill="#7a3e1d"/>
+    <path d="M40 78 v26 M80 78 v26" stroke="#5c3a1e" stroke-width="4"/>
+  </svg>`
+};
+
+/* d: deyim, w: altı çizili kelime(ler), k: kelimenin anlamı, a: deyimin anlamı, v: görsel, c: görsel açıklaması */
+const DATA = [
+  {d:"Aba altından değnek göstermek", w:["Aba"], k:"Yünden yapılmış kaba, kalın kumaş ve bundan dikilen üstlük.", a:"Üstü kapalı bir şekilde tehdit etmek.", v:"🧥🦯", c:"Kalın üstlüğün altından görünen değnek"},
+  {d:"Aba gibi", w:["Aba"], k:"Yünden yapılmış kaba, kalın kumaş ve bundan dikilen giysi.", a:"Kaba, kalın (kumaş ya da giysi için).", v:"🧥🧶", c:"Kalın yün kumaştan bir üstlük"},
+  {d:"Abıhayat içmiş", w:["Abıhayat"], k:"Efsaneye göre içeni ölümsüz yapan su; ölümsüzlük suyu.", a:"Yaşı çok ilerlemiş, çok uzun yaşamış kimse.", v:"💧✨⏳", c:"Parıldayan sihirli su ve kum saati"},
+  {d:"Adımı güveç koy ama ocak üstüne koyma", w:["güveç","ocak"], k:"Güveç: topraktan yapılmış yemek kabı. Ocak: üzerinde yemek pişirilen ateşli yer.", a:"Adın kötüye çıksın ama gerçekten başına kötü bir şey gelmesin; adına aldırma, işine bak.", v:"🍲🔥", c:"Toprak güveç ve ocağın ateşi"},
+  {d:"Ağaca çıksa pabucu yerde kalmamak", w:["pabuç"], k:"Ayakkabı.", a:"Çok becerikli, açıkgöz olmak; hiçbir durumda zarar görmemek.", v:"👞🌳", c:"Ağaç ve ayakkabı"},
+  {d:"Ağız kavafı", w:["kavaf"], k:"Ucuz, hazır ayakkabı yapan ya da satan kimse.", a:"Söylediklerini yapmayan, boş yere çok konuşan kimse.", v:"👟🗣️", c:"Ucuz ayakkabı ve çok konuşan biri"},
+  {d:"Ağrısız başına kaşbastı bağlamak", w:["kaşbastı"], k:"Başa, alnı ve kaşların üstünü örtecek biçimde bağlanan ince örtü ya da süslü şerit.", a:"Durup dururken kendine dert açmak, gereksiz bir işe girişip başını belaya sokmak.", v:"🧕🤕", c:"Ağrımayan başına alnını örten bir bağ bağlamış biri"},
+  {d:"Ağzı çiriş çanağına dönmek", w:["çiriş"], k:"Bir bitkinin kökünden yapılan yapıştırıcı (tutkal). Çanak: topraktan yapılmış kap.", a:"Susuzluktan ya da korkudan ağzı kupkuru olmak.", v:"🏺🧴", c:"Tutkal çanağı: yapış yapış, kuru"},
+  {d:"Ağzı uvralı", w:["uvra"], k:"Bu kelimenin anlamını güvenilir bir kaynakta doğrulayamadım.", a:"", v:"👄❓", c:"Kelimenin anlamı kontrol edilmeli", note:"Yazılışı “Ağzı uvralı” olarak düzeltildi. “Uvra” kelimesinin anlamını öğretmeninden ya da sözlükten öğrenip bana söylersen buraya eklerim."},
+  {d:"Ağzından dirhemle çıkmak", w:["dirhem"], k:"Eskiden kullanılan çok küçük bir ağırlık ölçüsü (yaklaşık 3 gram).", a:"Çok az ve ölçülü konuşmak.", v:"⚖️🤏", c:"Teraziyle tartılan küçücük miktar"},
+  {d:"Aklı zıvanadan çıkmak", w:["zıvana"], k:"Bir parçanın içine geçtiği yuva, oyuk; çerçeve, sınır.", a:"Sinirden ya da şaşkınlıktan ne yapacağını bilemez hâle gelmek.", v:"🔩🌀", c:"Yuvasından çıkmış parça"},
+  {d:"Akşam ahıra, sabah nahıra", w:["ahır","nahır"], k:"Ahır: hayvanların barındığı yer. Nahır: köyün sığır sürüsü.", a:"Gününü hep aynı basit işlerle geçirmek.", v:"🛖🐄", c:"Ahır ve sığır sürüsü"},
+  {d:"Al takke ver külah", w:["takke"], k:"Başa giyilen, kenarsız küçük başlık.", a:"Uzun uzun çekişmek, pazarlık etmek; çok laubali olmak.", v:"🧢🎩", c:"Takke ve külah: başlık değiş tokuşu"},
+  {d:"Alacağın bir iğne, çeliğin okkasından sana ne?", w:["okka"], k:"Eskiden kullanılan bir ağırlık ölçüsü (yaklaşık 1,28 kg).", a:"İşin seni ilgilendirmeyen kısmına karışma.", v:"🪡⚖️", c:"Bir iğne ve tartı"},
+  {d:"Altın tas, üstün tokaç mı?", w:["tokaç"], k:"Çamaşır yıkarken çamaşırı dövmek için kullanılan tahta tokmak.", a:"", v:"🔨🧺", c:"Tahta tokmak ve çamaşır sepeti"},
+  {d:"Anlaşıldı Vehbi'nin kerrakesi", w:["kerrake"], k:"İnce yünlü kumaştan dikilmiş cübbe, üstlük.", a:"İşin iç yüzü, gerçeği anlaşıldı.", v:"🧥🔎", c:"İncelenen bir cübbe"},
+  {d:"Arık altından tarla bağışlamak", w:["Arık"], k:"Tarlayı sulamak için açılan küçük su kanalı.", a:"", v:"💧🌾", c:"Tarlanın yanından akan sulama kanalı"},
+  {d:"Arkası mihrapta olmak", w:["mihrap"], k:"Camide imamın namaz kıldırırken durduğu, kıbleyi gösteren girinti.", a:"Güçlü bir desteği, arkası sağlam olmak.", v:"🕌", c:"Cami ve içindeki mihrap"},
+  {d:"Arşını ile alır, sindisi ile keser", w:["Arşın","sindi"], k:"Arşın: yaklaşık 68 cm'lik eski uzunluk ölçüsü. Sindi: terzi makası.", a:"Her işi kendi ölçüsüyle, kendi bildiği gibi yapar.", v:"📏✂️", c:"Ölçü çubuğu ve terzi makası"},
+  {d:"At tırısa kalkmak", w:["tırıs"], k:"Atın kısa adımlarla, hızlıca yürümesi.", a:"(At) kısa ve hızlı adımlarla koşar adım gitmeye başlamak.", v:"🐎💨", c:"Kısa adımlarla hızlanan at"},
+  {d:"Ayağı üzengide", w:["üzengi"], k:"Ata binerken ayağın konduğu, eyerden sarkan demir halka.", a:"Gitmeye hazır, acelesi olan.", svg:"uzengi", c:"Eyerden sarkan üzengi"},
+  {d:"Ayağını berk basmak", w:["berk"], k:"Sağlam, sıkı, katı.", a:"Sağlam durmak, kararlı davranmak.", v:"🦶🧱", c:"Sağlam zemine basan ayak"},
+  {d:"Az ye de uşak tut", w:["uşak"], k:"Hizmetçi, yardımcı.", a:"", v:"🍽️🛎️", c:"Sofra ve hizmetçi zili"},
+  {d:"Baba değil, tırabzan babası", w:["tırabzan"], k:"Merdiven ya da balkon korkuluğu. “Tırabzan babası”: korkuluğun başındaki kalın direk.", a:"", svg:"tirabzan", c:"Merdiven korkuluğu ve başındaki kalın direk"},
+  {d:"Bahtı açılmak", w:["Baht"], k:"Talih, şans.", a:"Şansı yaver gitmek, işleri yoluna girmek.", v:"🍀🌟", c:"Dört yapraklı yonca ve parlayan yıldız"},
+  {d:"Ceremesini çekmek", w:["Cereme"], k:"Zarar, bedel; ceza olarak ödenen para.", a:"Başkasının ya da kendi hatasının bedelini ödemek.", v:"💸⚖️", c:"Ödenen bedel ve terazi"},
+  {d:"Çarıklı erkânıharp", w:["Çarık"], k:"Deriden yapılan, bağcıklı köylü ayakkabısı. Erkânıharp: kurmay subay.", a:"Okumamış ama çok akıllı, işini bilen kimse.", v:"🥾🎖️", c:"Köylü ayakkabısı ve rütbe nişanı"},
+  {d:"Çilingir sofrası", w:["Çilingir"], k:"Kilit, anahtar yapan ya da açan usta.", a:"İçkili, mezeli sofra.", v:"🔑🔒", c:"Anahtar ve kilit"},
+  {d:"Çok harman yeri dişlemiş", w:["harman"], k:"Biçilen ekinin dövülüp tanesinin samanından ayrıldığı yer.", a:"Çok şey görüp geçirmiş, deneyimli.", v:"🌾🐂", c:"Harman yeri: ekin ve öküz"},
+  {d:"Çuhasını giymedikse kenarını kuşandık", w:["Çuha"], k:"Sık dokunmuş, kalınca yünlü kumaş.", a:"", v:"🧵🧥", c:"Yünlü kumaştan giysi"},
+  {d:"Çul tutmaz", w:["Çul"], k:"Kıldan dokunmuş kaba kumaş; hayvan sırtına örtülen örtü.", a:"", v:"🐴🧺", c:"Hayvanın sırtına örtülen kaba örtü"},
+  {d:"Deli fişek", w:["fişek"], k:"Havaya atılınca ses ve ışık saçan patlayıcı; havai fişek.", a:"Çok hareketli, delişmen kimse.", v:"🎆🧨", c:"Havada patlayan fişek"},
+  {d:"Derman aramak", w:["Derman"], k:"İlaç, çare.", a:"Bir derde, soruna çözüm aramak.", v:"💊🌿", c:"İlaç ve şifalı bitki: derde deva"},
+  {d:"Deve nalbanta bakar gibi bakmak", w:["nalbant"], k:"Hayvanların ayağına nal çakan usta.", a:"Korkuyla, şaşkın şaşkın bakmak.", v:"🐫🔨", c:"Deve ve nal çakan usta"},
+  {d:"Deveye hendek atlatmak", w:["hendek"], k:"Toprakta kazılmış uzun, derin çukur.", a:"Çok zor bir işi başarmak ya da yaptırmak.", v:"🐫🕳️", c:"Derin bir çukur önünde deve"},
+  {d:"Deveyi havuduyla yutmak", w:["havut"], k:"Deve semeri, devenin sırtına konan eyer.", a:"Büyük bir yolsuzluk yapmak, çok büyük bir şeyi çalmak.", svg:"semer", c:"Devenin sırtına konan semer"},
+  {d:"Dışı kalaylı, içi alaylı", w:["kalay"], k:"Bakır kapları parlatmak ve korumak için sürülen parlak metal.", a:"Dışı güzel görünen ama içi bozuk olan.", v:"🫕✨", c:"Kalaylanmış, parlayan bakır kap"},
+  {d:"Dizgini ele almak", w:["Dizgin"], k:"Atı yönetmek için gemine bağlanan kayış.", a:"Bir işin yönetimini eline almak.", v:"🐎🪢", c:"Atı yöneten kayış"},
+  {d:"Durdu durdu, turnayı gözünden vurdu", w:["turna"], k:"Uzun bacaklı, uzun boyunlu göçmen kuş.", a:"Uzun süre bekledikten sonra en iyisini yaptı / buldu.", v:"🐦🎯", c:"Kuş ve tam isabet"},
+  {d:"Düşünde kalburla su taşımak", w:["kalbur"], k:"İri delikli elek.", a:"Boşuna emek vermek, sonuç alınamayacak bir işle uğraşmak.", svg:"kalbur", c:"Delikli kalburdan akıp giden su"},
+  {d:"Ekmedim bostan, bitmedi karpuz", w:["bostan"], k:"Kavun, karpuz, sebze yetiştirilen bahçe.", a:"", v:"🌱🍉", c:"Bostan ve karpuz"},
+  {d:"El pençe divan durmak", w:["El pençe divan"], k:"Divan: padişahın meclisi. El pençe: elleri göğüste ya da önde bağlayıp saygıyla durmak.", a:"Birinin karşısında aşırı saygı göstererek, emre hazır beklemek.", v:"🙇👑", c:"Padişahın önünde eğilip saygıyla bekleyen biri"},
+  {d:"El ulağı", w:["ulak"], k:"Haberci, haber götürüp getiren kimse.", a:"Başkalarının işine koşan, ayak işlerine bakan kimse.", v:"🏇📜", c:"Atlı haberci ve mektup"},
+  {d:"Elekten geçirmek", w:["Elek"], k:"Unu ya da toprağı inceltip ayırmak için kullanılan ince delikli kap.", a:"Bir şeyi çok dikkatli incelemek, ayıklamak.", v:"🥣🌾", c:"Un elemek"},
+  {d:"Eşeğe gücü yetmeyip semerini dövmek", w:["semer"], k:"Yük hayvanının sırtına konan, yük taşımaya yarayan eyer.", a:"Asıl suçluya gücü yetmeyince hıncını zayıf olandan çıkarmak.", svg:"semer", c:"Yük hayvanı semeri"},
+  {d:"Fareler cirit oynamak", w:["cirit"], k:"Atlı oyuncuların birbirine değnek attığı geleneksel oyun.", a:"(Bir yer) bomboş olmak, içinde hiçbir şey bulunmamak.", v:"🐭🐭🏇", c:"Fareler ve atlı cirit oyunu"},
+  {d:"Ferman dinlememek", w:["Ferman"], k:"Padişah buyruğu; söz, emir.", a:"Kimsenin sözünü dinlememek, başına buyruk olmak.", v:"📜👑", c:"Padişahın mühürlü buyruğu"},
+  {d:"Fesini havaya atmak", w:["Fes"], k:"Eskiden erkeklerin giydiği, püsküllü kırmızı başlık.", a:"Çok sevinmek.", svg:"fes", c:"Püsküllü kırmızı fes"},
+  {d:"Fıtrat gereği", w:["Fıtrat"], k:"Yaratılış, doğuştan gelen yapı.", a:"Yaratılışı öyle olduğu için, doğası gereği.", v:"🌱👶", c:"Filizlenen tohum ve bebek: doğuştan gelen yapı"},
+  {d:"Fink atmak", w:["Fink"], k:"Rahat rahat gezinme, dolaşma.", a:"Rahatça, keyfince dolaşmak.", v:"🚶‍♀️🌳", c:"Keyifle gezinen biri"},
+  {d:"Fiskos etmek", w:["Fiskos"], k:"Başkalarının duyamayacağı şekilde alçak sesle konuşma, fısıltı.", a:"Gizlice, fısıl fısıl konuşmak.", v:"🤫👂", c:"Kulağa fısıldanan gizli konuşma"},
+  {d:"Fitili almak", w:["Fitil"], k:"Mum, lamba ya da patlayıcıyı yakmaya yarayan ip.", a:"Kışkırtılıp birden öfkelenmek.", v:"🕯️🧨", c:"Tutuşan fitil"},
+  {d:"Fol yok, yumurta yok", w:["Fol"], k:"Tavuk yumurtlasın diye folluğa konan yumurta.", a:"Ortada hiçbir belirti, sebep yokken.", v:"🐔🥚", c:"Tavuk ve yumurta"},
+  {d:"Forsu kalmamak", w:["Fors"], k:"Güç, nüfuz, itibar; sözü geçerlik.", a:"Eski gücü, itibarı ve sözü geçerliği kalmamak.", v:"👑📉", c:"Gücü ve itibarı düşen biri"},
+  {d:"Foyası meydana çıkmak", w:["Foya"], k:"Mücevherin daha parlak görünmesi için altına konan ince, parlak yaprak; bir şeyin aldatıcı dış görünüşü.", a:"Gizlediği kötü yanı, gerçek yüzü ortaya çıkmak.", v:"💍🎭", c:"Parlak taş ve maske: aldatıcı görünüş"},
+  {d:"Fukara edebiyatı yapmak", w:["Fukara"], k:"Yoksul, zavallı.", a:"Yoksulluğunu abartarak anlatıp kendini acındırmak.", v:"🥺🪙", c:"Tek bir bozuk parası olan, acındıran biri"},
+  {d:"Fütur getirmek", w:["Fütur"], k:"Bezginlik, usanç, bıkkınlık.", a:"Bezginlik duymak, gevşemek, isteği kalmamak.", v:"😩💤", c:"Bıkmış, yorgun bir yüz"},
+  {d:"Gaflete düşmek", w:["Gaflet"], k:"Dalgınlık, dikkatsizlik.", a:"Dikkatsizlik edip olan biteni fark etmemek.", v:"😶‍🌫️💭", c:"Kafası bulutlarda, dalgın biri"},
+  {d:"Gam çekmek", w:["Gam"], k:"Üzüntü, keder, tasa.", a:"Üzülmek, dert edinmek.", v:"😔🌧️", c:"Başında yağmur bulutu olan üzgün yüz"},
+  {d:"Geçer akçe", w:["akçe"], k:"Osmanlı'da kullanılan gümüş para; para.", a:"Herkesçe kabul gören, değer verilen şey.", v:"🪙", c:"Eski gümüş para"},
+  {d:"Gedik açmak", w:["Gedik"], k:"Duvarda ya da bir yerde açılan yarık, boşluk.", a:"Bir düzende boşluk açmak, zarar vermek.", v:"🧱🕳️", c:"Duvardaki delik"},
+  {d:"Gem almamak", w:["Gem"], k:"Atı yönetmek için ağzına takılan demir parça.", a:"Söz dinlememek, başına buyruk olmak.", v:"🐎⛓️", c:"Atın ağzına takılan demir"},
+  {d:"Gökten zembille mi indi?", w:["zembil"], k:"Hasırdan örülmüş, saplı sepet.", a:"Kendini herkesten üstün gören biri için söylenir.", v:"☁️🧺", c:"Gökten sarkan hasır sepet"},
+  {d:"Gözden sürmeyi çekmek", w:["sürme"], k:"Gözün kenarına çekilen siyah boya.", a:"Çok usta, fark ettirmeden çalan hırsız için söylenir.", v:"👁️✏️", c:"Göz ve sürme kalemi"},
+  {d:"Habbeyi kubbe yapmak", w:["Habbe"], k:"Küçük tane, çok küçük şey.", a:"Küçücük bir şeyi abartıp büyütmek.", v:"🫘➡️🕌", c:"Küçük bir tane dev bir kubbeye dönüşüyor"},
+  {d:"Harman yeri gibi", w:["Harman"], k:"Biçilen ekinin dövülüp tanesinin samanından ayrıldığı yer.", a:"Çok kalabalık, karmakarışık (yer).", v:"🌾🐂", c:"Ekin ve harman döven öküz"},
+  {d:"Islah etmek", w:["Islah"], k:"İyileştirme, düzeltme.", a:"Bozuk olanı düzeltmek, iyi hâle getirmek.", v:"🔧✅", c:"Tamir edilip düzelen bir şey"},
+  {d:"İbret almak", w:["İbret"], k:"Kötü bir olaydan çıkarılması gereken ders.", a:"Başkasının başına gelenden ders çıkarmak.", v:"📖⚠️", c:"Bir olaydan alınan ders"},
+  {d:"İnsan sarrafı", w:["sarraf"], k:"Altın, para alıp satan; değerli olanı sahtesinden ayıran kişi.", a:"İnsanları çok iyi tanıyan, kimin nasıl biri olduğunu hemen anlayan kişi.", v:"🪙🔍", c:"Büyüteçle altını inceleyen sarraf"},
+  {d:"Lâmı cimi yok", w:["Lâmı cimi"], k:"Lâm (ل) ve cim (ج): Arap alfabesinde iki harf. “Ama, fakat” gibi itiraz sözlerinin yerine kullanılır.", a:"Değişmez, kesin; itiraz kabul etmez, başka yolu yok.", letters:"ل ج", c:"Lâm ve cim harfleri"},
+  {d:"Maneviyatı bozulmak", w:["Maneviyat"], k:"Moral gücü, iç dünya.", a:"Morali bozulmak, cesareti kırılmak.", v:"😞📉", c:"Morali düşen biri"},
+  {d:"Maval okumak", w:["Maval"], k:"İnandırıcı olmayan, uydurma, gereksiz söz.", a:"Yalan dolan, oyalayıcı sözler söylemek.", v:"🗣️🎵", c:"Durmadan masal anlatan biri"},
+  {d:"Nevri dönmek", w:["Nevri"], k:"Nevi/nevir: tavır, huy, yüz rengi.", a:"Birden öfkelenmek, çok sinirlenmek.", v:"😡💢", c:"Öfkeden rengi değişen yüz"},
+  {d:"Sebil etmek", w:["Sebil"], k:"Halka parasız su dağıtılan yer; bol bol, karşılıksız verme.", a:"Bol bol dağıtmak, savurganca harcamak.", v:"⛲💧", c:"Herkese su dağıtan çeşme"},
+  {d:"Sineye çekmek", w:["Sine"], k:"Göğüs, bağır.", a:"Hoş olmayan bir duruma ses çıkarmadan katlanmak.", v:"🤐🫀", c:"Ağzını kapatıp içine atan biri"},
+  {d:"Şapa oturmak", w:["Şap"], k:"Sığ, kumluk yer; geminin karaya oturduğu sığlık.", a:"Bir işin kötüye gitmesi, güç durumda kalmak.", v:"⛵🏝️", c:"Sığlığa oturmuş, ilerleyemeyen tekne"},
+  {d:"Şirazeden çıkmak", w:["Şiraze"], k:"Kitap sayfalarını bir arada tutan, sırttaki örgü; ölçü, düzen.", a:"Düzeni bozulmak, ölçüyü kaçırmak, kontrolden çıkmak.", v:"📚🧵", c:"Sırtındaki iple bir arada duran kitap"},
+  {d:"Tan atmak", w:["Tan"], k:"Şafak; güneş doğmadan önceki aydınlık.", a:"Sabah olmak, gün ağarmak.", v:"🌅", c:"Ufukta doğan güneş"},
+  {d:"Tufaya gelmek", w:["Tufa"], k:"Hile, aldatmaca.", a:"Aldatılmak, kandırılmak.", v:"🪤🧀", c:"Peynirle kurulmuş tuzak"},
+  {d:"Zılgıt yemek", w:["Zılgıt"], k:"Azar, sert uyarı.", a:"Azar işitmek, paylanmak.", v:"📢😣", c:"Bağırılarak azarlanan biri"}
+];
+
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const countEl = document.getElementById('count');
+const overlay = document.getElementById('overlay');
+let current = 0;
+
+function norm(s){ return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,''); }
+
+function highlight(text, words){
+  let out = text;
+  words.forEach(w=>{
+    const lo = out.toLocaleLowerCase('tr');
+    let stem = w.toLocaleLowerCase('tr');
+    let idx = lo.indexOf(stem);
+    while(idx === -1 && stem.length > 3){ stem = stem.slice(0,-1); idx = lo.indexOf(stem); }
+    if(idx === -1) return;
+    let end = idx + stem.length;
+    while(end < out.length && /[\p{L}'’]/u.test(out[end])) end++;
+    out = out.slice(0,idx) + '<mark>' + out.slice(idx,end) + '</mark>' + out.slice(end);
+  });
+  return out;
+}
+
+function firstGlyph(s){
+  if(window.Intl && Intl.Segmenter){ return [...new Intl.Segmenter('tr',{granularity:'grapheme'}).segment(s)][0].segment; }
+  return Array.from(s)[0];
+}
+function visualHTML(item, small){
+  if(item.svg) return SVG[item.svg];
+  if(item.letters) return small ? '<span style="font-family:serif;font-size:1.2rem">ل ج</span>' : `<span class="letters">${item.letters}</span>`;
+  return small ? firstGlyph(item.v) : item.v;
+}
+
+function render(){
+  const q = norm(search.value.trim());
+  grid.innerHTML = '';
+  let shown = 0;
+  DATA.forEach((item,i)=>{
+    if(q && !norm(item.d + ' ' + item.w.join(' ') + ' ' + item.k + ' ' + item.a).includes(q)) return;
+    shown++;
+    const b = document.createElement('button');
+    b.className = 'row'; b.type = 'button';
+    b.innerHTML = `<span class="n">${i+1}</span>
+      <span class="t">${highlight(item.d, item.w)}</span>
+      <span class="d"><span class="ic" aria-hidden="true">${visualHTML(item,true)}</span>
+      <span>Altı çizili kelime: <b>${item.w.join(', ')}</b><br>Anlamını ve görselini görmek için tıkla.</span>
+      <span class="go" aria-hidden="true">→</span></span>`;
+    b.addEventListener('click',()=>open(i));
+    grid.appendChild(b);
+  });
+  if(!shown) grid.innerHTML = '<div class="empty">Aramana uyan deyim bulunamadı.</div>';
+  countEl.textContent = q ? `${shown} deyim bulundu` : `Toplam ${DATA.length} deyim`;
+}
+
+function open(i){
+  current = (i + DATA.length) % DATA.length;
+  const it = DATA[current];
+  document.getElementById('mNum').textContent = String(current+1).padStart(2,'0') + ' / ' + DATA.length;
+  document.getElementById('mTitle').innerHTML = highlight(it.d, it.w);
+  const v = document.getElementById('mVisual');
+  v.innerHTML = visualHTML(it,false); v.setAttribute('aria-label', it.c);
+  document.getElementById('mCap').textContent = it.c;
+  document.getElementById('mWord').innerHTML = `<b>${it.w.join(', ')}:</b> ${it.k}`;
+  const mb = document.getElementById('mMeanBox');
+  if(it.a){ mb.style.display=''; document.getElementById('mMean').textContent = it.a; } else mb.style.display='none';
+  const nb = document.getElementById('mNote');
+  if(it.note){ nb.style.display=''; document.getElementById('mNoteText').textContent = it.note; } else nb.style.display='none';
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function close(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+const rnd = ()=>open(Math.floor(Math.random()*DATA.length));
+
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('prev').addEventListener('click',()=>open(current-1));
+document.getElementById('next').addEventListener('click',()=>open(current+1));
+document.getElementById('random').addEventListener('click',rnd);
+document.getElementById('randomTop').addEventListener('click',rnd);
+overlay.addEventListener('click',e=>{ if(e.target===overlay) close(); });
+document.addEventListener('keydown',e=>{
+  if(!overlay.classList.contains('open')) return;
+  if(e.key==='Escape') close();
+  if(e.key==='ArrowRight') open(current+1);
+  if(e.key==='ArrowLeft') open(current-1);
+});
+search.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
